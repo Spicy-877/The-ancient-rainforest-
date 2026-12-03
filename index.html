@@ -35,7 +35,7 @@
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Space+Grotesk:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Instrument+Sans:wght@400;500;600&family=Space+Grotesk:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 
 <style>
@@ -51,7 +51,7 @@
   --ink:#ebf5ef;            /* primary text                         */
   --dim:#9db7ab;            /* secondary text                       */
   --faint:#647a6f;          /* tertiary / metadata                  */
-  --accent:#54e2a7;         /* CANOPY LAYER, actions, the living   */
+  --accent:#6aa17f;         /* CANOPY LAYER, actions, the living   */
   --accent-ink:#04281a;
   --cyan:#7fd2ff;           /* SIGNAL LAYER, data, instrument reads */
   --ochre:#dca868;          /* stratigraphy, cautions               */
@@ -410,6 +410,47 @@ footer .fin{max-width:1220px;margin:0 auto;display:flex;gap:28px;flex-wrap:wrap;
   .part-panel .pl button.on{background:rgba(127,210,255,.14)}
 }
 </style>
+
+<style id="authored">
+:root{
+  --bg0:#0a0c0b; --bg:#0c0e0d; --bg2:#12140f; --panel:#111311; --panel-solid:#111311;
+  --line:rgba(230,236,228,.10); --line2:rgba(230,236,228,.20);
+  --ink:#e9ece6; --dim:#9aa39a; --faint:#6a736a;
+  --accent:#6aa17f; --accent-ink:#06130c;
+  --sans:'Instrument Sans',system-ui,sans-serif;
+  --r:3px; --r-lg:4px; --shadow:none;
+}
+body{ background:var(--bg)!important; }
+/* remove template chrome */
+.overline{ display:none!important; }
+.sect em,.display em{ color:var(--ink)!important; font-style:italic; }
+.card{ box-shadow:none!important; -webkit-backdrop-filter:none!important; backdrop-filter:none!important; }
+.plate{ display:none!important; }
+#rail{ opacity:.42; }
+#rail:hover{ opacity:1; }
+#rail button{ background:none!important; border:0!important; box-shadow:none!important; }
+.transect-cap{ font-family:var(--sans)!important; text-transform:none!important; letter-spacing:.01em!important; color:var(--faint)!important; }
+.transect-cap b{ color:var(--dim)!important; font-weight:600; }
+/* stat row -> quiet editorial figure */
+.stats{ border-bottom:0!important; }
+.stats>div{ border-right:0!important; padding:22px 30px 22px 0!important; }
+.stats .n{ font-size:30px!important; color:var(--ink)!important; }
+.stats .n i{ color:var(--dim)!important; font-size:.5em!important; }
+.stats .l{ font-family:var(--sans)!important; text-transform:none!important; letter-spacing:0!important; font-size:12.5px!important; color:var(--faint)!important; font-weight:400!important; margin-top:6px!important; }
+/* nine-card kit -> authored editorial index */
+#homeModules{ display:grid!important; grid-template-columns:1fr 1fr; gap:0; border-top:1px solid var(--line); margin-top:10px; }
+#homeModules .card{ background:none!important; border:0!important; border-bottom:1px solid var(--line)!important; border-radius:0!important; box-shadow:none!important; padding:26px 44px 26px 0!important; transition:none; }
+#homeModules .card:nth-child(odd){ border-right:1px solid var(--line)!important; padding-right:44px; }
+#homeModules .card:nth-child(even){ padding-left:44px!important; }
+#homeModules .glyph,#homeModules .eyebrow,#homeModules .foot{ display:none!important; }
+#homeModules h3{ font-family:var(--serif)!important; font-weight:400!important; font-size:30px!important; letter-spacing:-.01em; line-height:1.05; margin:0 0 10px!important; color:var(--ink)!important; }
+#homeModules p{ color:var(--dim)!important; max-width:46ch; font-size:14.5px; }
+#homeModules .card:first-child{ grid-column:1/-1; border-right:0!important; padding-right:0!important; padding-left:0!important; }
+#homeModules .card:first-child h3{ font-size:48px!important; }
+#homeModules .card:first-child p{ font-size:17px!important; max-width:62ch; }
+#homeModules .card:hover{ transform:none!important; background:none!important; }
+#homeModules .card.click:hover h3{ color:var(--accent)!important; }
+</style>
 </head>
 <body>
 
@@ -647,7 +688,7 @@ function toast(msg,kind){const t=document.createElement('div');t.className='toas
   setTimeout(()=>{t.style.transition='opacity .4s,transform .4s';t.style.opacity='0';t.style.transform='translateY(8px)';setTimeout(()=>t.remove(),420)},3200)}
 function download(name,text){const b=new Blob([text],{type:'application/json'});const a=document.createElement('a');
   a.href=URL.createObjectURL(b);a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),4000)}
-const TYPE_COLORS={site:'#54e2a7',tech:'#7fd2ff',artifact:'#dca868',text:'#e8e2d0',capture:'#c9a2ff',finding:'#8fd45f',note:'#dca868'};
+const TYPE_COLORS={site:'#6aa17f',tech:'#7fd2ff',artifact:'#dca868',text:'#e8e2d0',capture:'#c9a2ff',finding:'#8fd45f',note:'#dca868'};
 const TYPE_NAMES={site:'Site',tech:'Instrument',artifact:'Object',text:'Passage',capture:'View capture',finding:'Field finding'};
 
 /* ════════════════════════════════════════════════════════════════════
@@ -1085,7 +1126,7 @@ const REFS=[
 const App={view:'home',ctx:{type:'view',id:'home',label:'The Rainforest'},sel:null,voidAPI:null,dirty:false};
 const S={d:null};
 function defaultData(){return {v:1,profile:{name:'Field researcher',email:''},
-  settings:{accent:'#54e2a7',quality:'high',motion:!matchMedia('(prefers-reduced-motion: reduce)').matches,seenIntro:false},
+  settings:{accent:'#6aa17f',quality:'high',motion:!matchMedia('(prefers-reduced-motion: reduce)').matches,seenIntro:false},
   collected:[],notes:[],collections:[],connections:[],hypotheses:[],journey:[]}}
 const LKEY=()=> 'verdant.data.'+(Cloud.user?Cloud.user.uid:'local');
 function loadLocal(key){try{const raw=localStorage.getItem(key);if(raw){const d=JSON.parse(raw);return Object.assign(defaultData(),d)}}catch(e){} return defaultData()}
@@ -1353,7 +1394,7 @@ collections(body){
     list.querySelectorAll('[data-view]').forEach(b=>b.onclick=()=>{closeDrawer();show('void');setTimeout(()=>App.voidAPI&&App.voidAPI.focusCollection(b.dataset.view),400)});
   };render();
   $('#dc-add').onclick=()=>{const v=$('#dc-name').value.trim();if(!v)return;
-    const palette=['#54e2a7','#7fd2ff','#dca868','#c9a2ff','#8fd45f','#ff9d8a'];
+    const palette=['#6aa17f','#7fd2ff','#dca868','#c9a2ff','#8fd45f','#ff9d8a'];
     S.d.collections.push({id:uid(),name:v,color:palette[S.d.collections.length%palette.length],ts:Date.now()});
     $('#dc-name').value='';markDirty();Drawers.collections(body);if(App.voidAPI)App.voidAPI.rebuild()};
 },
@@ -1448,7 +1489,7 @@ backup(body){
     actions:[{label:'Keep my data',ghost:true},{label:'Erase',danger:true,onClick:()=>{localStorage.removeItem(LKEY());S.d=defaultData();applySettings();markDirty();closeDrawer();toast('Device data erased.')}}]});
 },
 settings(body){
-  const sw=['#54e2a7','#7fd2ff','#c9a2ff','#dca868','#e8e2d0'];
+  const sw=['#6aa17f','#7fd2ff','#c9a2ff','#dca868','#e8e2d0'];
   body.innerHTML='<div class="d-group"><h5 style="margin-top:0">Accent, the canopy layer</h5></div>'
     +'<div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap">'+sw.map(c=>'<button data-acc="'+c+'" style="width:34px;height:34px;border-radius:50%;background:'+c+';border:2px solid '+(S.d.settings.accent===c?'#fff':'transparent')+'"></button>').join('')
     +'<label class="btn small" style="cursor:pointer">Custom<input type="color" id="st-cust" value="'+S.d.settings.accent+'" style="width:0;height:0;opacity:0;position:absolute"></label></div>'
@@ -1919,7 +1960,7 @@ const INSTRUMENT_PARTS={
 lidar:{parts:[
  {n:'Mounting plate',d:'Vibration-isolated plate bolting the pod into the aircraft’s survey bay; it keeps the optics steady so the points land accurately.',g:['box',1.5,.07,.9],p:[0,.62,0],c:'#26332c',ex:[0,1.0,0]},
  {n:'Stabilising gimbal',d:'Keeps the optical head level while the aircraft banks and bumps through thermals.',g:['tor',.45,.04,48],p:[0,.44,0],r:[1.5708,0,0],c:'#5a6a61',met:.7,rgh:.35,ex:[0,.5,0]},
- {n:'Laser emitter',d:'Pulsed near-infrared laser firing hundreds of thousands of shots per second.',g:['cyl',.085,.085,.36],p:[-.24,.06,0],c:'#dfe5df',met:.8,rgh:.25,em:'#54e2a7',ex:[-.9,0,0]},
+ {n:'Laser emitter',d:'Pulsed near-infrared laser firing hundreds of thousands of shots per second.',g:['cyl',.085,.085,.36],p:[-.24,.06,0],c:'#dfe5df',met:.8,rgh:.25,em:'#6aa17f',ex:[-.9,0,0]},
  {n:'Scan mirror',d:'Oscillating mirror sweeping the beam side-to-side across the flight line to cover a corridor of ground.',g:['cyl',.17,.17,.045],p:[0,-.1,0],r:[.6,0,.2],c:'#bcd2e2',met:.95,rgh:.08,ex:[0,-.3,.9]},
  {n:'Receiver telescope',d:'Collects the handful of photons that make it back, larger aperture, fainter echoes, deeper reach through canopy gaps.',g:['cyl',.15,.19,.42],p:[.26,.06,0],c:'#1c2622',rgh:.5,ex:[.95,0,0]},
  {n:'Inertial unit (IMU)',d:'Logs pitch, roll and yaw hundreds of times a second, so every echo can be traced back through the aircraft’s exact attitude.',g:['box',.2,.15,.2],p:[0,.3,.27],c:'#b07b4a',ex:[0,.3,.95]},
@@ -1956,12 +1997,12 @@ mag:{parts:[
  {n:'Fluxgate (upper)',d:'Reads the total field a metre up…',g:['cyl',.03,.03,.12],p:[.5,1.0,0],c:'#b07b4a',em:'#dca868',ex:[.85,.4,0]},
  {n:'Fluxgate (lower)',d:'…while its partner reads it near the ground. Subtracting the two cancels Earth’s field and leaves the archaeology.',g:['cyl',.03,.03,.12],p:[.5,.14,0],c:'#b07b4a',em:'#dca868',ex:[.85,-.4,0]},
  {n:'Carry harness',d:'Loops over the shoulders; the operator carries the instrument, wearing nothing made of steel.',g:['tor',.3,.03,40,3.1416],p:[0,1.06,-.14],r:[1.5708,0,0],c:'#2c2c2c',ex:[0,.7,-.45]},
- {n:'Data logger',d:'Timestamps every reading against a walked grid, greyscale plans emerge line by line.',g:['box',.2,.14,.06],p:[0,.88,-.26],c:'#1a231e',em:'#54e2a7',ex:[0,.5,-.85]}]},
+ {n:'Data logger',d:'Timestamps every reading against a walked grid, greyscale plans emerge line by line.',g:['box',.2,.14,.06],p:[0,.88,-.26],c:'#1a231e',em:'#6aa17f',ex:[0,.5,-.85]}]},
 multi:{parts:[
  {n:'Camera body',d:'Five imagers in one weatherproof block, ready to bolt beneath a mapping drone.',g:['box',.34,.12,.24],p:[0,.3,0],c:'#22302a',ex:[0,.55,0]},
  {n:'Lens plate',d:'Machined plate holding all five optical axes in strict alignment.',g:['box',.3,.02,.2],p:[0,.235,0],c:'#1a231e',ex:[0,-.3,0]},
  {n:'Band lens, blue',d:'Sees only a narrow blue slice of the spectrum.',g:['cyl',.026,.026,.05,18],p:[-.1,.21,.05],c:'#0d1411',em:'#7fd2ff',ex:[-.35,-.65,.2]},
- {n:'Band lens, green',d:'The green band: healthy-canopy baseline.',g:['cyl',.026,.026,.05,18],p:[0,.21,.05],c:'#0d1411',em:'#54e2a7',ex:[0,-.7,.25]},
+ {n:'Band lens, green',d:'The green band: healthy-canopy baseline.',g:['cyl',.026,.026,.05,18],p:[0,.21,.05],c:'#0d1411',em:'#6aa17f',ex:[0,-.7,.25]},
  {n:'Band lens, red',d:'Red: what chlorophyll absorbs when plants are thriving.',g:['cyl',.026,.026,.05,18],p:[.1,.21,.05],c:'#0d1411',em:'#ff8d7d',ex:[.35,-.65,.2]},
  {n:'Band lens, red edge',d:'The red-edge: the sharpest early signal of vegetation stress.',g:['cyl',.026,.026,.05,18],p:[-.05,.21,-.05],c:'#0d1411',em:'#dca868',ex:[-.2,-.75,-.25]},
  {n:'Band lens, near-infrared',d:'Near-infrared, where buried walls show through the plants growing above them.',g:['cyl',.026,.026,.05,18],p:[.05,.21,-.05],c:'#0d1411',em:'#e8e2d0',ex:[.2,-.75,-.25]},
@@ -1974,7 +2015,7 @@ pxrf:{parts:[
  {n:'Measurement window',d:'A film thinner than paper, X-rays out, fluorescence back, the artifact untouched.',g:['cyl',.045,.045,.014,24],p:[.54,.6,0],r:[0,0,1.5708],c:'#d8d2c0',op:.85,ex:[.95,0,0]},
  {n:'X-ray tube',d:'Miniature source firing the primary beam that knocks inner electrons loose.',g:['cyl',.05,.05,.3],p:[.1,.64,0],r:[0,0,1.5708],c:'#b07b4a',em:'#dca868',ex:[.15,.75,.4]},
  {n:'Silicon drift detector',d:'Counts returning photons and sorts them by energy, each element’s lines unmistakable.',g:['box',.1,.1,.06],p:[.28,.52,0],r:[0,0,.5],c:'#8fa79b',em:'#7fd2ff',ex:[.3,-.55,.5]},
- {n:'Spectrum display',d:'Peaks rise as the seconds pass: iron, strontium, zirconium.',g:['box',.22,.15,.014],p:[-.15,.79,0],r:[-.45,0,0],c:'#0a1410',em:'#54e2a7',ex:[-.3,1.0,0]},
+ {n:'Spectrum display',d:'Peaks rise as the seconds pass: iron, strontium, zirconium.',g:['box',.22,.15,.014],p:[-.15,.79,0],r:[-.45,0,0],c:'#0a1410',em:'#6aa17f',ex:[-.3,1.0,0]},
  {n:'Trigger',d:'Held for the full reading; a safety interlock controls the beam.',g:['box',.035,.09,.03],p:[.0,.46,0],c:'#141b16',ex:[.1,-.55,.3]},
  {n:'Battery',d:'A field day of readings in the grip.',g:['box',.1,.22,.09],p:[-.14,.24,0],r:[0,0,-.22],c:'#3a2f22',ex:[-.4,-.85,0]}]},
 core:{parts:[
@@ -1995,7 +2036,7 @@ adna:{parts:[
  {n:'Bending magnet',d:'Heavy isotopes curve less than light ones, so a single beam enters and separates by mass.',g:['tor',.4,.13,48,1.5708],p:[.2,.52,.42],r:[1.5708,0,-.35],c:'#39443e',met:.6,em:'#7fd2ff',ex:[.35,.45,.35]},
  {n:'Collector tube',d:'Each isotope’s path to its own detector.',g:['cyl',.038,.038,.5],p:[.5,.52,.72],r:[0,.5,1.5708],c:'#9aa5ad',met:.8,ex:[.5,.65,.4]},
  {n:'Collector tube',d:'Each isotope’s path to its own detector.',g:['cyl',.038,.038,.5],p:[.44,.52,.86],r:[0,.9,1.5708],c:'#9aa5ad',met:.8,ex:[.4,.65,.6]},
- {n:'Faraday collectors',d:'Three cups counting three beams at once; the ratios (⁸⁷Sr/⁸⁶Sr, ¹⁸O/¹⁶O) record origin and diet.',g:['box',.26,.12,.1],p:[.68,.52,.95],r:[0,.7,0],c:'#b07b4a',em:'#54e2a7',ex:[.7,.6,.75]},
+ {n:'Faraday collectors',d:'Three cups counting three beams at once; the ratios (⁸⁷Sr/⁸⁶Sr, ¹⁸O/¹⁶O) record origin and diet.',g:['box',.26,.12,.1],p:[.68,.52,.95],r:[0,.7,0],c:'#b07b4a',em:'#6aa17f',ex:[.7,.6,.75]},
  {n:'Turbo pump',d:'Keeps the whole path at hard vacuum, humming day and night.',g:['cyl',.1,.1,.2,24],p:[-.4,.12,.35],c:'#39443e',ex:[-.3,-.6,.45]},
  {n:'Turbo pump',d:'Keeps the whole path at hard vacuum, humming day and night.',g:['cyl',.1,.1,.2,24],p:[.25,.12,.6],c:'#39443e',ex:[.25,-.6,.7]}]}
 };
@@ -2525,8 +2566,8 @@ Views.void=function(){
       const a=(i/Math.max(1,cols.length))*6.283-1.2;
       const g=new THREE.Group();
       g.position.set(Math.cos(a)*86,(hash01(c.id)-.5)*26,Math.sin(a)*86);
-      const orbM=new THREE.Mesh(HUB_GEO,new THREE.MeshBasicMaterial({color:new THREE.Color(c.color||'#54e2a7'),wireframe:true,transparent:true,opacity:.8}));
-      const ring=new THREE.Mesh(RING_GEO,new THREE.MeshBasicMaterial({color:new THREE.Color(c.color||'#54e2a7'),transparent:true,opacity:.35}));
+      const orbM=new THREE.Mesh(HUB_GEO,new THREE.MeshBasicMaterial({color:new THREE.Color(c.color||'#6aa17f'),wireframe:true,transparent:true,opacity:.8}));
+      const ring=new THREE.Mesh(RING_GEO,new THREE.MeshBasicMaterial({color:new THREE.Color(c.color||'#6aa17f'),transparent:true,opacity:.35}));
       ring.rotation.x=Math.PI/2;
       const sp=textSprite(shortL(c.name,22),{size:40,color:'#eafff3'});sp.scale.multiplyScalar(.9);sp.position.y=5.4;
       g.add(orbM,ring,sp);g.userData={kind:'hub',col:c};
@@ -2586,7 +2627,7 @@ Views.void=function(){
       body:'<input class="field" id="nc-name" placeholder="“Water management”, “Open questions”, “Obsidian trail”…">',
       actions:[{label:'Cancel',ghost:true},{label:'Create',primary:true,onClick:function(m){
         const v=m.querySelector('#nc-name').value.trim();if(!v){toast('Give it a name first.');return false}
-        const palette=['#54e2a7','#7fd2ff','#dca868','#c9a2ff','#8fd45f','#ff9d8a'];
+        const palette=['#6aa17f','#7fd2ff','#dca868','#c9a2ff','#8fd45f','#ff9d8a'];
         S.d.collections.push({id:uid(),name:v,color:palette[S.d.collections.length%palette.length],ts:Date.now()});
         markDirty();rebuild();toast('Collection created, a new hub added to your database','ok')}}]});
     setTimeout(function(){const i=$('#nc-name');i&&i.focus()},50)};
@@ -3549,8 +3590,8 @@ Views.void=function(){
       const a=(i/Math.max(1,cols.length))*6.283-1.2;
       const g=new THREE.Group();
       g.position.set(Math.cos(a)*86,(hash01(c.id)-.5)*26,Math.sin(a)*86);
-      const orbM=new THREE.Mesh(HUB_GEO,new THREE.MeshBasicMaterial({color:new THREE.Color(c.color||'#54e2a7'),wireframe:true,transparent:true,opacity:.8}));
-      const ring=new THREE.Mesh(RING_GEO,new THREE.MeshBasicMaterial({color:new THREE.Color(c.color||'#54e2a7'),transparent:true,opacity:.35}));
+      const orbM=new THREE.Mesh(HUB_GEO,new THREE.MeshBasicMaterial({color:new THREE.Color(c.color||'#6aa17f'),wireframe:true,transparent:true,opacity:.8}));
+      const ring=new THREE.Mesh(RING_GEO,new THREE.MeshBasicMaterial({color:new THREE.Color(c.color||'#6aa17f'),transparent:true,opacity:.35}));
       ring.rotation.x=Math.PI/2;
       const sp=textSprite(shortL(c.name,22),{size:40,color:'#eafff3'});sp.scale.multiplyScalar(.9);sp.position.y=5.4;
       g.add(orbM,ring,sp);g.userData={kind:'hub',col:c};
@@ -3610,7 +3651,7 @@ Views.void=function(){
       body:'<input class="field" id="nc-name" placeholder="“Water management”, “Open questions”, “Obsidian trail”…">',
       actions:[{label:'Cancel',ghost:true},{label:'Create',primary:true,onClick:function(m){
         const v=m.querySelector('#nc-name').value.trim();if(!v){toast('Give it a name first.');return false}
-        const palette=['#54e2a7','#7fd2ff','#dca868','#c9a2ff','#8fd45f','#ff9d8a'];
+        const palette=['#6aa17f','#7fd2ff','#dca868','#c9a2ff','#8fd45f','#ff9d8a'];
         S.d.collections.push({id:uid(),name:v,color:palette[S.d.collections.length%palette.length],ts:Date.now()});
         markDirty();rebuild();toast('Collection created, a new hub added to your database','ok')}}]});
     setTimeout(function(){const i=$('#nc-name');i&&i.focus()},50)};
@@ -4230,8 +4271,8 @@ async function liveTest(){
   el.innerHTML='<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px">'
    +'<b style="color:var(--ink,#ebf5ef);font-weight:600;letter-spacing:.04em;font-size:11px">LIVE DATA SELF-TEST</b>'
    +'<button id="ltX" style="background:none;border:0;color:inherit;cursor:pointer;font-size:14px">✕</button></div>'
-   +tests.map(function(t,i){return '<div style="display:flex;justify-content:space-between;padding:2px 0"><span>'+t[0]+'</span><b style="color:'+(res[i]?'var(--accent,#54e2a7)':'#ff9d8a')+'">'+(res[i]?'LIVE':'BLOCKED')+'</b></div>'}).join('')
-   +(ok<tests.length?'<div style="margin-top:9px;padding-top:9px;border-top:1px solid var(--line,#1d2b24)">Some streams are blocked in this window — that means a <b style="color:var(--ink,#ebf5ef)">preview sandbox</b>. <b style="color:var(--accent,#54e2a7)">Download this file and open it directly in Chrome / Edge / Firefox</b>: every layer above goes live.</div>'
+   +tests.map(function(t,i){return '<div style="display:flex;justify-content:space-between;padding:2px 0"><span>'+t[0]+'</span><b style="color:'+(res[i]?'var(--accent,#6aa17f)':'#ff9d8a')+'">'+(res[i]?'LIVE':'BLOCKED')+'</b></div>'}).join('')
+   +(ok<tests.length?'<div style="margin-top:9px;padding-top:9px;border-top:1px solid var(--line,#1d2b24)">Some streams are blocked in this window — that means a <b style="color:var(--ink,#ebf5ef)">preview sandbox</b>. <b style="color:var(--accent,#6aa17f)">Download this file and open it directly in Chrome / Edge / Firefox</b>: every layer above goes live.</div>'
      :'<div style="margin-top:9px;padding-top:9px;border-top:1px solid var(--line,#1d2b24)">All real-data streams are flowing.</div>');
   document.body.appendChild(el);
   el.querySelector('#ltX').onclick=function(){el.remove()};
@@ -4834,7 +4875,7 @@ Views.tech=function(id){
 
 /* ── §FIELD3 THE CODEX v2, immersive culture worlds ── */
 const CULT_X={
- maya:{site:'tikal',accent:'#54e2a7',heroQ:'Tikal temple rainforest canopy',
+ maya:{site:'tikal',accent:'#6aa17f',heroQ:'Tikal temple rainforest canopy',
   intro:'At Tikal, in the Petén forest of Guatemala, the Maya built a city of plastered plazas, stepped pyramids and causeways. Over roughly two thousand years they farmed the forest, traded obsidian and jade, tracked time in a written script, and recorded the reigns and wars of their rulers in carved stone.',
   found:'Airborne lidar has counted 61,480 structures beneath the canopy; the decipherment of Maya script has recovered names, dates and wars; residue analysis has found cacao in drinking vessels; isotopes in teeth and bone trace where individuals lived and whether they later moved; and machine learning now identifies elite vaulted buildings across 110,000 mapped structures.'},
  khmer:{site:'angkor',accent:'#7fd2ff',heroQ:'Angkor Wat sunrise reflection',
@@ -5227,8 +5268,8 @@ Views.void=function(){
       const a=(i/Math.max(1,cols.length))*6.283-1.2;
       const g=new THREE.Group();
       g.position.set(Math.cos(a)*86,(hash01(c.id)-.5)*26,Math.sin(a)*86);
-      const orbM=new THREE.Mesh(HUB_GEO,new THREE.MeshBasicMaterial({color:new THREE.Color(c.color||'#54e2a7'),wireframe:true,transparent:true,opacity:.8}));
-      const ring=new THREE.Mesh(RING_GEO,new THREE.MeshBasicMaterial({color:new THREE.Color(c.color||'#54e2a7'),transparent:true,opacity:.35}));
+      const orbM=new THREE.Mesh(HUB_GEO,new THREE.MeshBasicMaterial({color:new THREE.Color(c.color||'#6aa17f'),wireframe:true,transparent:true,opacity:.8}));
+      const ring=new THREE.Mesh(RING_GEO,new THREE.MeshBasicMaterial({color:new THREE.Color(c.color||'#6aa17f'),transparent:true,opacity:.35}));
       ring.rotation.x=Math.PI/2;
       const sp=textSprite(shortL(c.name,22),{size:40,color:'#eafff3'});sp.scale.multiplyScalar(.9);sp.position.y=5.4;
       g.add(orbM,ring,sp);g.userData={kind:'hub',col:c};
@@ -5288,7 +5329,7 @@ Views.void=function(){
       body:'<input class="field" id="nc-name" placeholder="“Water management”, “Open questions”, “Obsidian trail”…">',
       actions:[{label:'Cancel',ghost:true},{label:'Create',primary:true,onClick:function(m){
         const v=m.querySelector('#nc-name').value.trim();if(!v){toast('Give it a name first.');return false}
-        const palette=['#54e2a7','#7fd2ff','#dca868','#c9a2ff','#8fd45f','#ff9d8a'];
+        const palette=['#6aa17f','#7fd2ff','#dca868','#c9a2ff','#8fd45f','#ff9d8a'];
         S.d.collections.push({id:uid(),name:v,color:palette[S.d.collections.length%palette.length],ts:Date.now()});
         markDirty();rebuild();toast('Collection created, a new hub added to your database','ok')}}]});
     setTimeout(function(){const i=$('#nc-name');if(i)i.focus()},50)};
@@ -5797,8 +5838,8 @@ Views.void=function(){
       const a=(i/Math.max(1,cols.length))*6.283-1.2;
       const g=new THREE.Group();
       g.position.set(Math.cos(a)*86,(hash01(c.id)-.5)*26,Math.sin(a)*86);
-      const orbM=new THREE.Mesh(HUB_GEO,new THREE.MeshBasicMaterial({color:new THREE.Color(c.color||'#54e2a7'),wireframe:true,transparent:true,opacity:.8}));
-      const ring=new THREE.Mesh(RING_GEO,new THREE.MeshBasicMaterial({color:new THREE.Color(c.color||'#54e2a7'),transparent:true,opacity:.35}));
+      const orbM=new THREE.Mesh(HUB_GEO,new THREE.MeshBasicMaterial({color:new THREE.Color(c.color||'#6aa17f'),wireframe:true,transparent:true,opacity:.8}));
+      const ring=new THREE.Mesh(RING_GEO,new THREE.MeshBasicMaterial({color:new THREE.Color(c.color||'#6aa17f'),transparent:true,opacity:.35}));
       ring.rotation.x=Math.PI/2;
       const sp=textSprite(shortL(c.name,22),{size:40,color:'#eafff3'});sp.scale.multiplyScalar(.9);sp.position.y=5.4;
       g.add(orbM,ring,sp);g.userData={kind:'hub',col:c};
@@ -5858,7 +5899,7 @@ Views.void=function(){
       body:'<input class="field" id="nc-name" placeholder="“Water management”, “Open questions”, “Obsidian trail”…">',
       actions:[{label:'Cancel',ghost:true},{label:'Create',primary:true,onClick:function(m){
         const v=m.querySelector('#nc-name').value.trim();if(!v){toast('Give it a name first.');return false}
-        const palette=['#54e2a7','#7fd2ff','#dca868','#c9a2ff','#8fd45f','#ff9d8a'];
+        const palette=['#6aa17f','#7fd2ff','#dca868','#c9a2ff','#8fd45f','#ff9d8a'];
         S.d.collections.push({id:uid(),name:v,color:palette[S.d.collections.length%palette.length],ts:Date.now()});
         markDirty();rebuild();toast('Collection created, a new hub added to your database','ok')}}]});
     setTimeout(function(){const i=$('#nc-name');if(i)i.focus()},50)};
@@ -5961,7 +6002,7 @@ Views.void=function(){
     nodes.forEach(function(n){const u=n.userData;
       mx.fillStyle=TYPE_COLORS[u.it.type]||'#e8e2d0';
       mx.fillRect(n.position.x*sc2+cxm-1,n.position.z*sc2+czm-1,2,2)});
-    hubs.forEach(function(h){mx.strokeStyle=h.userData.col.color||'#54e2a7';
+    hubs.forEach(function(h){mx.strokeStyle=h.userData.col.color||'#6aa17f';
       mx.beginPath();mx.arc(h.position.x*sc2+cxm,h.position.z*sc2+czm,3,0,6.283);mx.stroke()});
     const txm=orb.t.x*sc2+cxm,tzm=orb.t.z*sc2+czm;
     mx.strokeStyle='#ebf5ef';mx.beginPath();
