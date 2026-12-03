@@ -4821,7 +4821,7 @@ Views.lab=function(){
     +'<h3>'+esc(t.name)+'</h3><p>'+esc(t.tagline)+'</p><div class="foot"><span class="go">Open instrument →</span></div></div>').join('')
    +'<div style="grid-column:1/-1;margin-top:44px"><div class="overline cy">The frontier, methods now emerging</div>'
    +'<h2 class="sect">What comes <em>next</em></h2>'
-   +'<p class="lede" style="margin-bottom:20px">In addition to the eight instruments above, below are more slightly newer instruments to the field.</p>'
+   +'<p class="lede" style="margin-bottom:20px">In addition to the eight instruments above, below are other instruments used and to be used in the field.</p>'
    +'<div class="grid g2">'+EMERGING.map(function(e){return '<div class="emg selectable"><b>'+esc(e[0])+'.</b> <span style="color:var(--dim);font-size:14px">'+esc(e[1])+'</span><div class="live-tag" style="margin-top:8px;color:var(--faint)">'+(/\d{4}|et al/.test(e[2])?'<a href="https://scholar.google.com/scholar?q='+encodeURIComponent(e[2])+'" target="_blank" rel="noopener" style="color:var(--cyan)">'+esc(e[2])+' ↗</a>':esc(e[2]))+'</div></div>'}).join('')+'</div></div>';
 };
 
